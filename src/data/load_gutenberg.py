@@ -48,7 +48,7 @@ def main():
     tokens = tokenize(text)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(tokens))
+    out_path.write_text("\n".join(tokens), encoding="utf-8", newline="\n")
 
     print(f"Saved {len(tokens)} tokens to {out_path}")
 

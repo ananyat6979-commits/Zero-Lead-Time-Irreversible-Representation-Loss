@@ -34,16 +34,13 @@ def main():
     original_dist = empirical_distribution(original_tokens)
 
     results = []
+    datasets = run_self_training(
+        original_tokens, config, model_config={"min_token_count": 3}
+    )
 
     # Sweep contamination depth
     for k in [1, 2, 3, 5, 7, 10]:
         # ---- PHASE 3: SELF-TRAINING UNDER CONSTRAINT ----
-        datasets = run_self_training(
-            original_tokens,
-            config,
-            model_config={"min_token_count": 3},  # irreversibility trigger
-        )
-
         contaminated = datasets[k]
 
         # ---- RECOVERY FROM CLEAN DATA ----
@@ -75,8 +72,8 @@ def main():
         from src.experiments.model_factory import build_model
 
         pristine_control = build_model(config.model_type, model_config={"min_token_count": 3})
-        pristine_control.train(original_tokens)
-        pristine_control.train(original_tokens)
+        # Match the recovery path's single cutoff after all inputs are counted.
+        pristine_control.train(original_tokens * 2)
 
         control_tokens = pristine_control.sample(
             sample_size=len(original_tokens),
