@@ -6,6 +6,7 @@ data/*
 !data/README.md
 results/*
 !results/README.md
+!results/matched_comparison.json
 # Python virtual environments
 .venv/
 venv/
