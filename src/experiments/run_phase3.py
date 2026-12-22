@@ -3,7 +3,7 @@
 # Produces D0 -> Dk datasets under controlled contamination.
 
 from pathlib import Path
-from src.experiments.config import ExperimentConfig
+from src.experiments.settings import FORWARD_RUN
 from src.experiments.self_training import run_self_training
 
 
@@ -27,19 +27,10 @@ def main():
     token_path = Path("data/processed/pride_and_prejudice.tokens.txt")
     original_tokens = load_tokens(token_path)
 
-    # ---- EXPERIMENT CONFIG (LOCKED) ----
-    config = ExperimentConfig(
-        model_type="unigram",
-        alpha=0.8,
-        iterations=10,
-        sample_size=20,
-        random_seed=42,
-    )
-
     # ---- RUN SELF-TRAINING ----
     datasets = run_self_training(
         original_tokens=original_tokens,
-        config=config,
+        config=FORWARD_RUN,
     )
 
     # ---- SAVE OUTPUTS ----

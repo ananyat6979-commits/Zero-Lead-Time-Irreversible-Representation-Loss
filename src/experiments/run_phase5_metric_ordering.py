@@ -10,6 +10,7 @@ from pathlib import Path
 
 from src.experiments.self_training import run_self_training
 from src.experiments.config import ExperimentConfig
+from src.experiments.settings import FORWARD_RUN
 from src.metrics.distribution import empirical_distribution, js_divergence
 from src.metrics.distribution import shannon_entropy, zipf_tail_mass, type_token_ratio
 
@@ -43,27 +44,15 @@ data = sorted(data, key=lambda x: x["iteration"])
 # ------------------
 # BASELINE: matched-generation, real variance
 # ------------------
-# Previously this baseline was a single D0 point with std=0.0 by
-# construction, so any nonzero movement at all counted as a trigger.
-# Fixed by sampling repeatedly from a model trained on the clean corpus,
-# same generation process used elsewhere this session, to get a genuine,
-# non-degenerate spread for each metric.
+# Several samples give every metric a real spread to compare against.
 
 original_tokens = load_tokens(TOKEN_PATH)
 original_dist = empirical_distribution(original_tokens)
 
-# Fixed, second attempt: a plain bootstrap resample of original_tokens
-# was still a mismatched null model, since the real trajectory in
-# results/phase5_diagnostics.json is not an independent resample, it is
-# produced by run_phase3.py's actual self-training process at alpha
-# equals 0.8, confirmed by reading that file directly this session.
-# Fixed properly by running the same process, run_self_training with
-# alpha equals 0.8 and iterations equals 1, repeated across several
-# seeds, so the baseline represents what a single real self-training
-# step looks like under the null hypothesis of no meaningful drift,
-# matching the actual generating process of the data being evaluated.
+# One real self-training step at the same alpha as the trajectory, over several seeds,
+# is the baseline. A bootstrap resample would not match how the data was generated.
 
-ALPHA = 0.8
+ALPHA = FORWARD_RUN.alpha
 
 baseline_values = {m: [] for m in METRICS}
 for seed in range(N_BASELINE_SAMPLES):
@@ -97,9 +86,8 @@ for m in METRICS:
 
 
 def detect_direction(data, metric):
-    # Direction detected empirically from the actual trajectory rather
-    # than assumed, since the earlier hardcoded assumptions for entropy,
-    # tail_mass, and ttr were verified wrong for this data this session.
+    # The direction is read from the trajectory, because entropy, tail mass and TTR
+    # do not all move the way one would assume.
     first, last = data[0][metric], data[-1][metric]
     return "increase" if last > first else "decrease"
 

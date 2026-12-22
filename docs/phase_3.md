@@ -1,4 +1,4 @@
-# Phase 3 — Causal Self-Training Loop
+# Phase 3: Causal Self-Training Loop
 
 ## Purpose
 Establish a causally clean, deterministic self-training loop

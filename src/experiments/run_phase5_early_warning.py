@@ -1,22 +1,9 @@
 import json
 from pathlib import Path
 
-# NOTE (collision fixed, method choice still open): this script previously
-# wrote to results/phase5_thresholds.json, the same path used by
-# run_phase5_calibrate_thresholds.py, with an incompatible schema. This
-# derives {"thresholds": {"safe": ..., "high_risk": ...}} from
-# max(phase3.5's raw js_divergence) * 2, while
-# run_phase5_calibrate_thresholds.py derives {"tail_mass_delta": {"warning":
-# ..., "high_risk": ...}} via bootstrap resampling. These are still NOT
-# interchangeable, run_phase5_warmstart_alerts.py and
-# run_phase6_iteration_boundary.py both require the tail_mass_delta schema
-# from run_phase5_calibrate_thresholds.py, not this script's output.
-# The output path is now renamed to results/phase5_thresholds_js_based.json
-# so the two scripts can no longer silently overwrite each other's file.
-# Which calibration method should actually be canonical is still an open
-# design decision, not resolved here. Still not run this session, since
-# results/phase5_alerts.json's schema also needs reconciling with
-# plot_phase5_alerts.py before this is fully safe to exercise end to end.
+# Writes results/phase5_thresholds_js_based.json (JS divergence, twice the Phase 3.5 maximum).
+# run_phase5_calibrate_thresholds.py writes results/phase5_thresholds.json (tail-mass deltas).
+# The two are not interchangeable: the warm-start scripts need the second one.
 
 def load(path: Path):
     with path.open() as f:

@@ -18,7 +18,7 @@ def mix_tokens(original_tokens, synthetic_tokens, alpha):
             f"alpha={alpha} against a {len(original_tokens)}-token corpus, "
             f"but only {len(synthetic_tokens)} were provided. Silently "
             f"truncating would corrupt the alpha-mixture and understate "
-            f"contamination -- see docs/phase_3_mixture_fix.md."
+            f"contamination."
         )
 
     return (

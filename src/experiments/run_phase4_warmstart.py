@@ -11,21 +11,8 @@ No architecture changes.
 No data changes.
 No induced bottlenecks.
 """
-# NOTE (flagged, not fixed): verified directly this session that
-# run_warmstart_recovery does not reset the model. It calls train on the
-# already trained contaminated_model, so counts accumulate additively.
-# Confirmed with a direct test: contaminated_model.total before recovery
-# was 127359, recovered_model.total after recovery was 254718, exactly
-# double, matching len(contaminated_tokens) + len(original_tokens) exactly.
-# Also confirmed with a separate test: training a clean model twice on the
-# same data, zero contamination anywhere, produces lower divergence
-# (js around 0.00222) than training once (js around 0.00723), purely from
-# Laplace smoothing's plus one correction mattering less at higher total
-# counts. This means part of the gap between contaminated and recovered
-# js_to_original values in this script's output reflects total token count
-# difference, not only genuine recovery from contamination. Not resolved
-# here, needs a design decision on whether the pristine floor comparison
-# should also be trained twice to control for this.
+# run_warmstart_recovery adds clean counts to the contaminated model, so the recovered model
+# has seen twice as many tokens. See the matched-count control below.
 
 
 import json
@@ -121,16 +108,9 @@ def main():
         )
 
         # ---- Matched-count pristine control ----
-        # Verified earlier this session: run_warmstart_recovery trains on
-        # top of the already-trained contaminated_model, so recovered_model
-        # has been trained twice (once via contamination, once via
-        # recovery), while a naive pristine floor trained only once would
-        # not be a fair comparison, per the same session's finding that
-        # training twice on clean data alone lowers divergence purely from
-        # Laplace smoothing, independent of any real recovery. This control
-        # is trained twice on original_tokens only, matching recovered_model's
-        # training call count, so the artifact is present in both and
-        # cancels out in the comparison.
+        # Warm-start recovery trains twice, and more tokens lower the divergence on their own
+        # through Laplace smoothing. This control also trains twice, on clean text only,
+        # so that effect cancels out in the comparison.
         pristine_control = build_model("unigram")
         pristine_control.train(original_tokens)
         pristine_control.train(original_tokens)

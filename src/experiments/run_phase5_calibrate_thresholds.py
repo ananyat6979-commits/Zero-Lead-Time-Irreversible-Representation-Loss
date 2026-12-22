@@ -19,29 +19,9 @@ N_BOOT = 50
 K_WARNING = 1.0
 K_HIGH = 3.0
 
-# Verified this session: the previous plain bootstrap resample of the
-# full corpus produced a mean delta of about -0.002535, but the actual
-# ALPHA used by run_phase5_warmstart_alerts.py and
-# run_phase6_iteration_boundary.py is 0.1, and a properly alpha matched
-# one step self-training baseline at that alpha produces a mean delta of
-# about -0.001163, a ratio of about 2.18x, not a small difference. This
-# is the same shape of mismatch found and fixed three times in
-# run_phase5_metric_ordering.py earlier this session. Fixed the same
-# way, by using the real alpha matched generating process instead of an
-# unrelated full resample.
-#
-# Fixed a second, separate issue: the threshold formula used
-# mu + K*sd for both warning and high_risk. Since mu is negative here
-# (tail mass shrinks under contamination) and sd is positive, adding a
-# larger K moved the threshold toward zero, toward SAFE, not further
-# into the collapse tail. This made high_risk numerically less extreme
-# than warning, the opposite of what K_HIGH=3.0 > K_WARNING=1.0 was
-# meant to express. classify_risk's sorted-magnitude comparison masked
-# this by making the bands valid regardless of which one is larger, but
-# the calibration itself was computing the wrong pair of numbers. Fixed
-# by subtracting: mu - K*sd, so high_risk is now genuinely further into
-# the negative tail than warning, by construction, without relying on
-# classify_risk's sort to paper over it.
+# The baseline is one real self-training step at the ALPHA of the warm-start scripts, because
+# a bootstrap resample of the corpus has about twice the shift. The mean shift is negative
+# (tail mass shrinks), so a threshold further into the tail is mu - K*sd.
 ALPHA = 0.1
 
 

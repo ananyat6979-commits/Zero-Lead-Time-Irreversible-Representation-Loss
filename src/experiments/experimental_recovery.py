@@ -1,4 +1,4 @@
-# PHASE 3.5 — IRREVERSIBILITY TEST
+# PHASE 3.5: RECOVERY TEST
 # Recovery under identical compute conditions.
 
 import copy
