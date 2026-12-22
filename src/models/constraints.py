@@ -3,7 +3,7 @@ from collections import Counter
 def apply_frequency_cutoff(counts: Counter, min_count: int) -> Counter:
     """
     Drops tokens with frequency < min_count.
-    Enforces irreversible representation loss.
+    The dropped words come back if later counts reach min_count.
     """
     return Counter({
         token: count

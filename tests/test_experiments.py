@@ -76,7 +76,12 @@ def test_comparison_separates_the_cutoff_from_self_training(text):
     assert result["curves"]["constrained"]["js_divergence"][0]["mean"] == 0
     points = {k: v["js_divergence"]["mean"] for k, v in result["points"].items()}
     assert points["clean_constrained"] > points["clean_unconstrained"]
-    assert points["recovered_cutoff_removed"] < points["recovered_cutoff_kept"]
+    kept, removed = (
+        [row["js_gap"]["mean"] for row in result["recovery"][name]] for name in ("cutoff_kept", "cutoff_removed")
+    )
+    assert kept[-1] < kept[0]
+    # From three copies on, every original word passes a cutoff of 3
+    assert kept[2:] == removed[2:]
 
 
 def test_interval_is_a_t_interval():
