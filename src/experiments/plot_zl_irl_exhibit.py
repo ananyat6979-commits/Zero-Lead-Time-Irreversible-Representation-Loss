@@ -7,27 +7,7 @@ import matplotlib.pyplot as plt
 # Configuration
 # -----------------------------
 
-# SAFE_THRESHOLD was previously hardcoded at 0.009794292127964984, derived
-# from a pre mixture-fix run of Phase 3.5 (see e60ed63 and da49ef2 in git
-# history). That value no longer matches results/phase35_diagnostics.json
-# once regenerated under the corrected pipeline, real js_divergence values
-# there are around 0.0143 to 0.0148, not around 0.0098. Recomputing here
-# directly from the same file this script already loads, so the threshold
-# and the data being compared to it always come from the same run.
-
-
-# NOTE (flagged, not fully resolved): recomputing SAFE_THRESHOLD as
-# max(js_divergence) from the same phase35 data plotted in Panel A means
-# the threshold is definitionally anchored to Panel A's own maximum value.
-# The dashed line will always sit at or just above Panel A's highest point
-# by construction, which is a much weaker claim than "Panel A stays safely
-# below an independently derived threshold." This is better than comparing
-# fresh data against a stale, pre-fix constant, but it does not fully
-# restore the panel's original rhetorical claim. A genuinely independent
-# safe threshold would need to come from a source other than the same
-# data being visually judged against it. Not resolved here.
-
-
+# This threshold is the maximum of the curve in Panel A, so Panel A can never exceed it.
 phase35_for_threshold = json.loads(
     Path("results/phase35_diagnostics.json").read_text()
 )

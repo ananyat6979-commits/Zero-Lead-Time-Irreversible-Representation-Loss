@@ -20,7 +20,7 @@ Introducing deterministic representation truncation (Phase 3.6) causes an immedi
 
 ## Note (flagged, not resolved)
 
-Verified directly this session against the actual code: the threshold
+Checked against the actual code: the threshold
 calibration in run_phase5_calibrate_thresholds.py had a sign error,
 mu + K*sd instead of mu - K*sd, which made the HIGH_RISK threshold
 numerically less extreme than WARNING despite K_HIGH=3.0 > K_WARNING=1.0.

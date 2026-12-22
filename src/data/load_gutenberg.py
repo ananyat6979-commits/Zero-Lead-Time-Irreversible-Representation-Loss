@@ -2,11 +2,13 @@
 # Single-corpus, public-domain text ingestion.
 # No normalization beyond minimal hygiene.
 
+import re
 from pathlib import Path
 
 
-GUTENBERG_HEADER = "*** START OF THE PROJECT GUTENBERG EBOOK"
-GUTENBERG_FOOTER = "*** END OF THE PROJECT GUTENBERG EBOOK"
+# Older files say "THIS" where newer ones say "THE".
+GUTENBERG_HEADER = re.compile(r"START OF TH(E|IS) PROJECT GUTENBERG EBOOK", re.IGNORECASE)
+GUTENBERG_FOOTER = re.compile(r"END OF TH(E|IS) PROJECT GUTENBERG EBOOK", re.IGNORECASE)
 
 
 def load_raw_text(path: Path) -> str:
@@ -16,9 +18,9 @@ def load_raw_text(path: Path) -> str:
     end_idx = None
 
     for i, line in enumerate(lines):
-        if "START OF THE PROJECT GUTENBERG EBOOK" in line:
+        if GUTENBERG_HEADER.search(line):
             start_idx = i
-        if "END OF THE PROJECT GUTENBERG EBOOK" in line:
+        if GUTENBERG_FOOTER.search(line):
             end_idx = i
             break
 

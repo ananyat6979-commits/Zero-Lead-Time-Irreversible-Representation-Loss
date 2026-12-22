@@ -31,7 +31,7 @@ constraint, not from self-training dynamics alone.
 
 ## Note (flagged, not resolved)
 
-Verified directly this session against the actual codebase: neither
+Checked against the actual codebase: neither
 run_recovery_control.py nor run_recovery_threshold.py currently produce
 a JS divergence approximately zero for recovered distributions.
 
@@ -42,7 +42,7 @@ false there, meaning it measures the pristine sampling floor, not
 recovery from any specific contamination depth.
 
 run_recovery_threshold.py, using the corrected retrain_from_contaminated
-equals true path added this session, produced js_recovered values around
+equals true path, produced js_recovered values around
 0.045 to 0.049 across k from 1 to 10, also not approximately zero.
 
 This document's claim of JS approximately zero may describe an earlier,

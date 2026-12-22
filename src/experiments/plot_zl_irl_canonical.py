@@ -4,15 +4,7 @@ import json
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-# ---- DATA (loaded live, not hardcoded) ----
-# Previously this script hardcoded js_35 and js_36 as literal Python
-# lists. Verified this session: those hardcoded values did not match
-# a fresh run of run_phase35.py and run_phase36.py against the current
-# codebase. js_35 was roughly 47-51% lower than the real values, and
-# js_36 was flattened into an instant jump to a flat plateau, when the
-# real curve climbs continuously for about 8 iterations before leveling
-# off. Fixed by reading both series live from their generating
-# scripts' output files instead of frozen numbers.
+# ---- DATA (written by run_phase35.py and run_phase36.py) ----
 
 PHASE35_PATH = Path("results/phase35_diagnostics.json")
 PHASE36_PATH = Path("results/phase36_diagnostics.json")
@@ -48,8 +40,6 @@ ax.axhline(
 )
 
 # ---- ANNOTATIONS (DESCRIPTIVE ONLY) ----
-# Updated to match what the live data actually shows: a real, gradual
-# multi-iteration climb, not an instant jump to a flat plateau.
 ax.text(
     0.3,
     threshold * 0.5,

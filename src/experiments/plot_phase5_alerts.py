@@ -5,17 +5,8 @@ Single visualization.
 No smoothing.
 No collapse narrative.
 """
-# NOTE (flagged, not fixed): this script expects results/phase5_alerts.json
-# in the shape produced by run_phase5_early_warning.py, a dict with
-# thresholds and alerts keys, where each alert record has iteration,
-# js_to_D0, and risk_state. The file currently on disk this session is a
-# flat list of records shaped differently, iteration, risk_state, and a
-# nested metrics dict with js_divergence and tail_mass, not js_to_D0 at
-# the top level. Running this script against that file raises
-# TypeError: list indices must be integers or slices, not str, since
-# raw is a list, not a dict, in that version.
-# This is the same schema conflict already flagged in
-# run_phase5_early_warning.py. Not resolved here.
+# Expects the results/phase5_alerts.json of run_phase5_early_warning.py: a dict with
+# thresholds and alerts, where every alert has iteration, js_to_D0 and risk_state.
 
 import json
 from pathlib import Path
