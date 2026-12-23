@@ -71,3 +71,7 @@ One book, one unigram model, whitespace tokens and one cutoff value. A unigram m
 - `src/experiments/run_matched_comparison.py`: the experiment behind every number on this page
 - [src/experiments/README.md](src/experiments/README.md): the earlier exploratory scripts and what each one writes
 - [docs/matched_comparison.md](docs/matched_comparison.md): the full results
+
+## License
+
+MIT, see [LICENSE](LICENSE). The book is not part of this repository.
